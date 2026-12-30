@@ -96,8 +96,8 @@ export function Sparkline({
         stroke={color}
         strokeWidth={2}
         strokeLinecap="round"
-        initial={reduced ? false : { pathLength: 0 }}
-        animate={{ pathLength: 1 }}
+        initial={reduced ? false : { pathLength: 0, pathSpacing: 1 }}
+        animate={{ pathLength: 1, pathSpacing: 1 }}
         transition={{ duration: 0.9, ease: EASE_OUT, delay: reduced ? 0 : 0.2 }}
       />
       {marks.map((i) => (
