@@ -4,6 +4,7 @@ import { Hatch } from "./Hatch";
 
 // Thick half-ring with round ends: the filled part up to `value`, the rest up to
 // `target` hatched (what the check added), the remainder a soft track.
+// pathSpacing 1: with motion's default the next dash starts at the end of the arc and its round cap shows as a dot.
 export function Gauge({ value, target, size = 260, label }: { value: number; target?: number; size?: number; label: string }) {
   const reduced = useReducedMotionPref();
   const stroke = Math.round(size * 0.12);
@@ -27,8 +28,8 @@ export function Gauge({ value, target, size = 260, label }: { value: number; tar
           stroke="url(#gauge-hatch)"
           strokeWidth={stroke}
           strokeLinecap="round"
-          initial={reduced ? false : { pathLength: 0 }}
-          animate={{ pathLength: t2 }}
+          initial={reduced ? false : { pathLength: 0, pathSpacing: 1 }}
+          animate={{ pathLength: t2, pathSpacing: 1 }}
           transition={{ duration: 1.1, ease: EASE_OUT, delay: reduced ? 0 : 0.35 }}
         />
       ) : null}
@@ -38,8 +39,8 @@ export function Gauge({ value, target, size = 260, label }: { value: number; tar
         stroke="var(--accent)"
         strokeWidth={stroke}
         strokeLinecap="round"
-        initial={reduced ? false : { pathLength: 0 }}
-        animate={{ pathLength: t }}
+        initial={reduced ? false : { pathLength: 0, pathSpacing: 1 }}
+        animate={{ pathLength: t, pathSpacing: 1 }}
         transition={{ duration: 0.9, ease: EASE_OUT, delay: reduced ? 0 : 0.15 }}
       />
     </svg>
